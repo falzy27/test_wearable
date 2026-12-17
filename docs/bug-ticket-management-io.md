@@ -4,11 +4,11 @@
 
 ## 1. Purpose
 
-This instruction defines the process for recording, assessing, resolving, verifying, and closing software bugs in GitHub Issues. It establishes traceability between a bug, affected requirements and software items, software changes, verification evidence, and release information.
+This instruction defines the process for recording, assessing, resolving, verifying, and closing software bugs in GitHub Issues. Issues and linked test records managed under this instruction are intended to be controlled quality records and shall provide traceability to affected requirements and software items, software changes, verification evidence, and release information.
 
 ## 2. Scope
 
-This instruction applies to bugs identified during internal development or verification and bugs reported through an external process such as Engineering Change. It applies to released and unreleased software. GitHub is a support and traceability system; applicable Engineering Change, verification, configuration-management, and document-control procedures remain controlling.
+This instruction applies to bugs identified during internal development or verification and bugs reported through an external process such as Engineering Change. It applies to released and unreleased software. GitHub Issues and linked records are quality records within this process. GitHub and its repository configuration shall be approved for this intended use under applicable quality-system controls; applicable Engineering Change, verification, configuration-management, and document-control procedures remain controlling.
 
 ## 3. Roles and Responsibilities
 
@@ -17,7 +17,7 @@ Responsibility is assigned to the appropriate organizational function. One funct
 - The **reporter** creates the Issue using the approved bug template and provides available facts and the source reference.
 - The **assessor** reviews completeness, requests missing information, and completes the initial classification.
 - The **assignee** analyzes and implements the disposition and links change evidence.
-- The **verifier** executes or records the applicable verification and links objective evidence.
+- The **verifier** executes or records the applicable verification, creates or updates the execution record, and links objective evidence.
 - The **closure approver**, where required, confirms that closure criteria and approvals are satisfied.
 
 ## 4. Bug Ticket Creation and Classification
@@ -92,7 +92,27 @@ Handle special cases as follows:
 
 Closing the Issue does not prove release or distribution. The rule for closing an Issue before or after distribution shall be defined by the approved process.
 
-## 6. Traceability and Software Change Documentation
+## 6. Test Case and Test Execution Records
+
+### 6.1 Controlled Test Cases
+
+Maintain each test case as a controlled, versioned record in GitHub or in an approved linked record system. Give it a unique identifier and revision; identify applicable requirements, preconditions, test steps, and expected results or acceptance criteria. Select test scope based on the change and impact analysis. Unit, integration, system, regression, and acceptance testing are possible test types, not mandatory categories for every bug.
+
+Changes to an approved test case shall use the applicable review and approval process and preserve its prior revision. Link the test case and revision to the bug Issue.
+
+### 6.2 Test Execution Records
+
+Create a separate record for each verification run; do not overwrite a prior run. Record the test case ID and revision, Issue, tested build/version and commit, relevant environment/configuration, executor and date, result for each applicable step, deviations, and links to supporting evidence. Record reviewer approval when required by the applicable process.
+
+Store the execution record and evidence in the approved GitHub repository or an approved linked system. Link them from the Issue and, where relevant, the Pull Request. If a record needs correction, preserve the original and record the correction as a new revision or addendum under the applicable record-control process. A failed result and its evidence shall remain traceable; record subsequent runs separately.
+
+Automated CI results may be linked as supporting evidence, but shall identify the tested commit and run. A CI status alone does not replace required test case, execution, or review records. Do not close the bug until applicable verification has passed or an approved disposition is recorded.
+
+### 6.3 Quality Record Controls
+
+Before using GitHub records as quality records, the organization shall approve the intended use and establish controls for authorized access, record identification and attribution, change history, review/approval, retention, backup and retrieval, and protection from unauthorized alteration or loss. Apply the organization's computerized-system validation/assessment and electronic-record requirements as applicable. Issue comments or attachments shall not be treated as controlled test records unless the approved controls cover their creation, amendment, approval, retention, and retrieval.
+
+## 7. Traceability and Software Change Documentation
 
 The Issue shall connect the bug record to affected requirement IDs and software items, source record, affected versions, target version, implementation branch or Pull Request, commits, verification evidence, and actual released version where applicable.
 
@@ -100,35 +120,35 @@ GitHub references shall use Issue URLs or numbers, Pull Request links, commit id
 
 At closure, the Issue shall allow reconstruction from the initial report through impact analysis, implementation, verification, and release status. Missing evidence shall be recorded with its justified disposition rather than inferred as complete.
 
-## 7. Software Releases and Git Tags
+## 8. Software Releases and Git Tags
 
-### 7.1 Git Tags
+### 8.1 Git Tags
 
 A Git tag identifies a specific commit and may define a controlled software baseline. Create and name tags according to the approved software configuration-management convention. Confirm that the tag references the intended approved commit before using it as release evidence.
 
-### 7.2 GitHub Releases
+### 8.2 GitHub Releases
 
 A GitHub Release documents a software version made available and associates that version with a Git tag. Release notes shall identify included bug corrections and link relevant Issues and Pull Requests. Release creation shall not substitute for release authorization or distribution records.
 
-### 7.3 Corrected Version Status
+### 8.3 Corrected Version Status
 
 For every bug, retain distinct records of affected versions, Fix Version / Target Version, actual corrected version, Git tag, and GitHub Release where applicable. A verified correction that has not been distributed shall remain marked as pending release. Do not describe a target version or merged commit as evidence of distribution.
 
-## 8. Bug Management, Planning and Monitoring
+## 9. Bug Management, Planning and Monitoring
 
 Milestones and Projects support planning only. The Issue remains the authoritative bug record.
 
-### 8.1 GitHub Milestones
+### 9.1 GitHub Milestones
 
 Use a Milestone to group Issues associated with a release objective or another defined planning objective and, where configured, a due date. Review open and closed Issues for Milestone progress. A Milestone is not a software Release, Git tag, or baseline.
 
-### 8.2 GitHub Projects
+### 9.2 GitHub Projects
 
 Use a GitHub Project to centralize Issues and organize work by status, priority, assignee, or target version. Use Board, Table, and, where applicable, Roadmap views to monitor workload, blockers, and correction progress.
 
 Project fields and automation require repository configuration and shall remain synchronized with Issue decisions and approved plans.
 
-### 8.3 Relationship Between GitHub Elements
+### 9.3 Relationship Between GitHub Elements
 
 - **Issue:** documents the single bug and its analysis, resolution, verification, and closure.
 - **Milestone:** groups Issues against a planning objective.
@@ -138,7 +158,7 @@ Project fields and automation require repository configuration and shall remain 
 
 Do not treat these elements as interchangeable.
 
-## 9. Items Requiring Confirmation Before Approval
+## 10. Items Requiring Confirmation Before Approval
 
 Before controlled use, confirm and document:
 
@@ -148,6 +168,8 @@ Before controlled use, confirm and document:
 - Workflow states, duplicate rules, assignment rules, and handling of non-reproducible or no-change bugs.
 - Verification, approval, and closure responsibilities.
 - Evidence locations and information-handling restrictions.
+- GitHub approval for quality-record use and the access, change-history, review/approval, retention, backup, retrieval, and validation controls described in Section 6.3.
+- Test case and execution record format, storage location, identifiers, revisions, and approval requirements.
 - Closure rule for verified corrections pending release.
 - Version and tag naming conventions, baseline controls, Release process, and actual corrected-version recording.
 - Use and review conventions for GitHub Milestones and Projects, if adopted.
